@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bounds imply positivity. Repeated edges, isolated vertices and m = n are permitted.",
+      "clause": "multihypergraph-domain",
+      "conclusion": "Every multihypergraph of the stated size can be represented by labeling the vertices and numbering the edge occurrences.",
+      "definitions": "Fin n labels vertices and Fin m indexes edges with multiplicity. Finset forces distinct vertices within an edge.",
+      "dependencies": "Lean Fin, Finset, and their standard cardinalities.",
+      "hypotheses": "n ≤ m, r < n, 2 ≤ r and exact cardinality r at every edge index.",
+      "nonvacuity": "For any admissible parameters, repeating a fixed r-subset gives an admissible edge family.",
+      "quantifiers": "All admissible n, m, r and all indexed edge families E.",
+      "scope_and_credit": "Pelekis defines the entire multihypergraph class on arXiv v1 p. 3 and journal pp. 121–122.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero mass contributes zero. The complementary zero-in-degree count is related by the bijection k ↦ n-k and has the same entropy.",
+      "clause": "orientation-and-entropy",
+      "conclusion": "The finite sum is the Shannon entropy in bits of the number of positive in-degrees.",
+      "definitions": "X is the size of the orientation's image. The finite count for X=k is divided by r^m and the summand is -p times Real.logb 2 p.",
+      "dependencies": "Mathlib.Analysis.SpecialFunctions.Log.Base and standard finite enumerations.",
+      "hypotheses": "The choices are uniform and independent, and each indexed edge has cardinality r.",
+      "nonvacuity": "There are exactly r^m legal choices, a positive cardinality in the stated domain.",
+      "quantifiers": "For each uniform family, legal orientations are the functions choosing a vertex from every indexed edge. Sum over k from zero through n.",
+      "scope_and_credit": "Pelekis gives the base-two convention and orientation law on arXiv v1 pp. 2–3 and journal pp. 120–122.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality includes ties and includes E itself among the competitors.",
+      "clause": "global-maximum",
+      "conclusion": "The entropy of every admissible competitor is at most the entropy of E.",
+      "definitions": "Use the same entropy function for both the candidate and every competitor.",
+      "dependencies": "The frozen entropyX definition.",
+      "hypotheses": "Each competitor edge has cardinality r and its number of vertices and indexed edges equals that of E.",
+      "nonvacuity": "The class is finite and nonempty, so the real entropy has an attained maximum for every admissible parameter triple.",
+      "quantifiers": "Universally quantify over all F in the same n, m, r class.",
+      "scope_and_credit": "The antecedent of Pelekis’s Conjecture 1.3 in both versions. Problem 1.2 separately asks for an optimizing family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolated vertices have degree zero and are included in the pair quantifier. Interchanging the vertices preserves the absolute bound.",
+      "clause": "degree-balance",
+      "conclusion": "The degrees of every vertex pair differ by at most one.",
+      "definitions": "deg counts each incident edge index. Subtract in the integers and take the absolute value.",
+      "dependencies": "The frozen deg definition and integer absolute value. The proof bridge checks equivalence to the upstream ordered-pair bound.",
+      "hypotheses": "E is uniform and has entropy at least that of every competitor in the same class.",
+      "nonvacuity": "The domain has at least three vertices. The independent Lean check verifies a maximizing witness with degrees (3,2,1).",
+      "quantifiers": "All pairs of vertices, for every entropy maximizer at every admissible triple.",
+      "scope_and_credit": "Christos Pelekis, Conjecture 1.3, arXiv:1808.04166v1 §1 p. 4 Eq. (1), and Le Matematiche 74(1) p. 122. TrureTuring separately supplies the refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "46d4aeaa618f4f4a1c1ff93757b2dc54e9085ac740ac4fe442aeeb6974025601",
+  "repository": "lean4human/L4H-20261208-233700-6C6B-PelekisOrientationEntropyBalance",
+  "reviewer_operation": "site-review-yUKs5D69fWRvIeZoXAddrjOTjAAQ2WuUdR3jIqJdUDo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the source's parameter range, full class, independent uniform law, counted variable, base-two entropy, comparison with every competitor and absolute degree difference for every vertex pair. The assumptions and both translations preserve multiplicities, isolated vertices and zero entropy terms. These exhaust Conjecture 1.3 in the fixed preprint and journal version.",
+  "source_digest": "769a5714dc66a9ff7aac69b9e2af2b745ab37aa2bbce749e5cb76bfd5e463484",
+  "target_id": "proposition"
+}
