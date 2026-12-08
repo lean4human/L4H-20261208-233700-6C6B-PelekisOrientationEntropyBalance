@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-233700-6C6B-PelekisOrientationEntropyBalance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For all positive integers $m,n,r$ with $m\\ge n>r\\ge2$, let $\\mathcal D_{n,m,r}$ be the class of $r$-uniform multihypergraphs on $n$ vertices with $m$ edges. Each edge is independently oriented toward a uniformly random vertex of that edge. For $H\\in\\mathcal D_{n,m,r}$, let $X_H$ count the vertices of positive in-degree after this random orientation, and let $\\operatorname{Ent}(X_H)$ denote its Shannon entropy in bits.\n\nPelekis conjectures that every $H=(V,\\mathcal E)\\in\\mathcal D_{n,m,r}$ satisfying\n\n$$\\operatorname{Ent}(X_H)\\ge\\operatorname{Ent}(X_G),\\quad\\forall G\\in\\mathcal D_{n,m,r}$$\n\nalso satisfies\n\n$$|\\deg_H(v_1)-\\deg_H(v_2)|\\le1,\\quad\\forall v_1,v_2\\in V.$$\n\nIs this conjecture true?",
+          "title": "Christos Pelekis’s Conjecture 1.3 on degree balance in entropy-maximizing hypergraphs",
+          "value": "The conjecture asks whether a global maximum of the entropy of the number of observed colors requires the colors to be distributed nearly evenly across the dice. Its resolution tests a structural criterion for entropy maximization across the full multihypergraph class in Problem 1.2."
+        },
+        "zh": {
+          "statement": "对任意满足 $m\\ge n>r\\ge2$ 的正整数 $m,n,r$，令 $\\mathcal D_{n,m,r}$ 为具有 $r$ 元边、$n$ 个顶点和 $m$ 条边的多重超图全体。每条边独立地均匀随机地选取该边中的一个顶点作为定向终点。对 $H\\in\\mathcal D_{n,m,r}$，令 $X_H$ 为随机定向后入度为正的顶点数，记 $\\operatorname{Ent}(X_H)$ 为其以比特计的香农熵。\n\nPelekis 猜想，每个满足\n\n$$\\operatorname{Ent}(X_H)\\ge\\operatorname{Ent}(X_G),\\quad\\forall G\\in\\mathcal D_{n,m,r}$$\n\n的 $H=(V,\\mathcal E)\\in\\mathcal D_{n,m,r}$ 都满足\n\n$$|\\deg_H(v_1)-\\deg_H(v_2)|\\le1,\\quad\\forall v_1,v_2\\in V.$$\n\n该猜想是否成立？",
+          "title": "Christos Pelekis 关于熵最大化超图的度均衡猜想（猜想 1.3）",
+          "value": "该猜想询问，使观测到的颜色数之熵达到全局最大值，是否必然要求各颜色在骰子各面上的出现次数近乎均等。其解答检验了问题 1.2 中整个多重超图类的熵最大化是否具有这一结构性必要条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christos Pelekis"
+        ],
+        "locator": "arXiv:1808.04166v1, §1, p. 4, Conjecture 1.3, Eq. (1); Le Matematiche 74(1), p. 122, Conjecture 1.3.",
+        "path": "README.md",
+        "prior_credit": "Pelekis posed the conjecture in 2018; the journal version retains it. TrureTuring at 28ebd83de70cc263bb273b1f5140cffafc25301c, OrientationEntropyBalance.result, refutes the full conjecture by exhibiting a globally maximizing multigraph with edges {0,1}, {0,1}, {0,2} at n=m=3 and r=2. The witness has degrees (3,2,1), and the proof compares its entropy against every admissible competitor at these parameters.",
+        "revision": "978e1ed7c8ae837d0879b5d5c74930dfa00ffdcc",
+        "sha256": "769a5714dc66a9ff7aac69b9e2af2b745ab37aa2bbce749e5cb76bfd5e463484"
+      },
+      "state": "preparing",
+      "target_digest": "df89c6ea93d096ae0daf9efa19469d819eab80afb0e6325c67998dbf78d561b6"
+    }
+  }
 }
